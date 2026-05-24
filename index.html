@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Devira Meireditha Luis Cahyani</title>
+  <link rel="stylesheet" href="index.css?v=7" />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Montserrat:wght@300;400;500;600&family=Cinzel:wght@400;500;600&family=Lato:wght@300;400&family=Pacifico&family=Satisfy&family=Great+Vibes&family=Fredoka+One&family=Nunito:wght@700;800;900&family=IM+Fell+English:ital&family=Libre+Baskerville:ital,wght@1,400&family=Berkshire+Swash&family=Italiana&family=Josefin+Sans:ital,wght@1,300;1,400&family=Cinzel+Decorative:wght@400;700&family=Poiret+One&family=Pinyon+Script&family=Alex+Brush&family=Cherry+Bomb+One&family=Bubblegum+Sans&display=swap" rel="stylesheet" />
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!--  CUSTOM CURSOR                                          -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring-sm"></div>
+  <div id="cursor-ring-md"></div>
+  <div id="cursor-ring-lg"></div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!--  INTRO LOADING SCREEN                                   -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="intro-screen">
+    <!-- Smoke / cloud particles -->
+    <div class="intro-smoke"></div>
+    <div class="intro-smoke intro-smoke--2"></div>
+    <div class="intro-smoke intro-smoke--3"></div>
+    <!-- Crown from file makota.png -->
+    <div class="intro-ornament intro-ornament--top">
+      <img src="makota.png" alt="crown" class="intro-crown-img"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='block'"/>
+      <!-- SVG fallback if file missing -->
+      <svg class="intro-crown-svg" style="display:none" viewBox="0 0 340 130" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="cg1" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#fffacd"/><stop offset="30%" stop-color="#ffd700"/>
+            <stop offset="70%" stop-color="#d4a017"/><stop offset="100%" stop-color="#b8860b"/>
+          </linearGradient>
+          <linearGradient id="cg2" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="transparent"/><stop offset="20%" stop-color="#b8860b"/>
+            <stop offset="50%" stop-color="#ffd700"/><stop offset="80%" stop-color="#b8860b"/>
+            <stop offset="100%" stop-color="transparent"/>
+          </linearGradient>
+          <radialGradient id="gem1" cx="40%" cy="30%" r="65%">
+            <stop offset="0%" stop-color="#ffffff"/><stop offset="40%" stop-color="#e8f4ff"/>
+            <stop offset="100%" stop-color="#90c8ff"/>
+          </radialGradient>
+          <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="3" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <filter id="sglow" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="5" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <path d="M30,108 Q170,92 310,108" stroke="url(#cg2)" stroke-width="6" fill="none" filter="url(#glow)"/>
+        <circle cx="80" cy="105" r="3" fill="#fffacd" filter="url(#glow)"/>
+        <circle cx="170" cy="101" r="3.5" fill="#fffacd" filter="url(#glow)"/>
+        <circle cx="260" cy="105" r="3" fill="#fffacd" filter="url(#glow)"/>
+        <path d="M48,106 Q56,78 64,106 Z" fill="url(#cg1)" filter="url(#glow)"/>
+        <ellipse cx="56" cy="73" rx="5" ry="7" fill="url(#gem1)" filter="url(#glow)"/>
+        <path d="M126,102 Q134,68 142,102 Z" fill="url(#cg1)" filter="url(#glow)"/>
+        <ellipse cx="134" cy="63" rx="6" ry="8.5" fill="url(#gem1)" filter="url(#glow)"/>
+        <path d="M158,102 Q164,58 170,8 Q176,58 182,102 Z" fill="url(#cg1)" filter="url(#sglow)"/>
+        <ellipse cx="170" cy="10" rx="8" ry="12" fill="url(#gem1)" filter="url(#sglow)"/>
+        <path d="M198,102 Q206,68 214,102 Z" fill="url(#cg1)" filter="url(#glow)"/>
+        <ellipse cx="206" cy="63" rx="6" ry="8.5" fill="url(#gem1)" filter="url(#glow)"/>
+        <path d="M276,106 Q284,78 292,106 Z" fill="url(#cg1)" filter="url(#glow)"/>
+        <ellipse cx="284" cy="73" rx="5" ry="7" fill="url(#gem1)" filter="url(#glow)"/>
+      </svg>
+    </div>
+
+    <div class="intro-center">
+      <p class="intro-subtitle-top">A Place Called Me</p>
+
+      <!-- Gold ornament divider -->
+      <div class="intro-divider">
+        <svg viewBox="0 0 380 36" xmlns="http://www.w3.org/2000/svg" width="380" height="36">
+          <defs>
+            <linearGradient id="divGold" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="transparent"/>
+              <stop offset="40%" stop-color="#d4af7a"/>
+              <stop offset="60%" stop-color="#f0d080"/>
+              <stop offset="100%" stop-color="transparent"/>
+            </linearGradient>
+          </defs>
+          <!-- Lines -->
+          <line x1="0" y1="18" x2="130" y2="18" stroke="url(#divGold)" stroke-width="0.7"/>
+          <line x1="250" y1="18" x2="380" y2="18" stroke="url(#divGold)" stroke-width="0.7"/>
+          <!-- Wavy accent lines -->
+          <path d="M100,18 Q110,10 120,18 Q130,26 140,18" stroke="#d4af7a" stroke-width="0.8" fill="none" opacity="0.6"/>
+          <path d="M240,18 Q250,10 260,18 Q270,26 280,18" stroke="#d4af7a" stroke-width="0.8" fill="none" opacity="0.6"/>
+          <!-- Center star/flower -->
+          <circle cx="190" cy="18" r="5" fill="none" stroke="#f0d080" stroke-width="1.2"/>
+          <circle cx="190" cy="18" r="2.5" fill="#f0d080"/>
+          <line x1="190" y1="10" x2="190" y2="26" stroke="#d4af7a" stroke-width="0.8" opacity="0.7"/>
+          <line x1="182" y1="18" x2="198" y2="18" stroke="#d4af7a" stroke-width="0.8" opacity="0.7"/>
+          <line x1="184" y1="12" x2="196" y2="24" stroke="#d4af7a" stroke-width="0.6" opacity="0.5"/>
+          <line x1="196" y1="12" x2="184" y2="24" stroke="#d4af7a" stroke-width="0.6" opacity="0.5"/>
+          <!-- Side diamonds -->
+          <polygon points="155,12 162,18 155,24 148,18" fill="none" stroke="#d4af7a" stroke-width="1" opacity="0.8"/>
+          <polygon points="225,12 232,18 225,24 218,18" fill="none" stroke="#d4af7a" stroke-width="1" opacity="0.8"/>
+          <circle cx="155" cy="18" r="2" fill="#d4af7a" opacity="0.7"/>
+          <circle cx="225" cy="18" r="2" fill="#d4af7a" opacity="0.7"/>
+        </svg>
+      </div>
+
+      <p class="intro-title">Get to Know Me</p>
+    </div>
+
+    <!-- Loading bar -->
+    <div class="intro-loader-wrap">
+      <div class="intro-loader-track">
+        <div class="intro-loader-fill" id="loader-fill"></div>
+        <div class="intro-loader-glow"></div>
+      </div>
+      <span class="intro-loader-pct" id="loader-pct">0%</span>
+    </div>
+
+  </div><!-- /#intro-screen -->
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!--  CHARACTER ROPE ANIMATION (intro end)                   -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="char-intro-wrap">
+    <canvas id="rope-canvas-intro"></canvas>
+    <img src="CML-removebg-preview.png" id="char-intro" alt="character" />
+  </div>
+
+  <!-- Page pull transition overlay -->
+  <div id="page-pull-overlay">
+    <div id="page-pull-sheet"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!--  MAIN WEBSITE                                           -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="main-site" class="hidden">
+
+    <!-- ─── HEADER ─────────────────────────────────────────── -->
+    <header id="site-header">
+      <div class="header-inner">
+        <!-- Sidebar toggle -->
+        <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Open sidebar">
+          <span></span><span></span><span></span>
+        </button>
+
+        <!-- Logo -->
+        <div class="logo-wrap">
+          <span class="logo-text">DMLC</span>
+          <div class="logo-glow"></div>
+        </div>
+
+        <!-- Nav -->
+        <nav class="header-nav">
+          <a href="#home" class="nav-item" data-label="Home">
+            <i data-lucide="home" class="nav-icon"></i>
+            <span>Home</span>
+          </a>
+          <a href="#about" class="nav-item" data-label="About Me">
+            <i data-lucide="user" class="nav-icon"></i>
+            <span>About Me</span>
+          </a>
+          <a href="#skills" class="nav-item" data-label="Skills">
+            <i data-lucide="sparkles" class="nav-icon"></i>
+            <span>Skills</span>
+          </a>
+          <a href="#portfolio" class="nav-item" data-label="Portfolio">
+            <i data-lucide="layout-grid" class="nav-icon"></i>
+            <span>Portfolio</span>
+          </a>
+          <a href="#cv" class="nav-item" data-label="CV">
+            <i data-lucide="file-text" class="nav-icon"></i>
+            <span>CV</span>
+          </a>
+        </nav>
+
+        <!-- Lamp toggle -->
+        <div class="lamp-wrap" id="lamp-wrap">
+          <div class="lamp-rope-container">
+            <canvas id="lamp-rope-canvas"></canvas>
+          </div>
+          <div class="lamp-body" id="lamp-body">
+            <img src="lamp.png" alt="lamp" class="lamp-img" id="lamp-img" />
+            <div class="lamp-glow" id="lamp-glow"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ─── SIDEBAR ──────────────────────────────────────────── -->
+    <div id="sidebar-overlay"></div>
+    <aside id="sidebar">
+      <button class="sidebar-close" id="sidebar-close" aria-label="Close sidebar">
+        <i data-lucide="x"></i>
+      </button>
+      <div class="sidebar-logo">DMLC</div>
+      <nav class="sidebar-nav">
+        <button class="sidebar-item" id="btn-memories">
+          <i data-lucide="image" class="nav-icon"></i>
+          <span>Memories</span>
+        </button>
+        <button class="sidebar-item" id="btn-findme">
+          <i data-lucide="map-pin" class="nav-icon"></i>
+          <span>Find Me</span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- ─── LAMP CHARACTER ANIMATION (mode toggle) ──────────── -->
+    <div id="char-lamp-wrap">
+      <canvas id="rope-canvas-lamp"></canvas>
+      <img src="cmlremovebackground.png" id="char-lamp" alt="character" onerror="this.src='CML-removebg-preview.png'" />
+    </div>
+
+    <!-- ─── NIGHT SKY ELEMENTS ──────────────────────────────── -->
+    <div id="night-sky" class="hidden">
+      <canvas id="stars-canvas"></canvas>
+      <div id="moon-wrap">
+        <div class="moon-crescent">
+          <div class="moon-inner"></div>
+        </div>
+        <div class="moon-glow"></div>
+      </div>
+      <div id="night-particles"></div>
+    </div>
+
+    <!-- ─── DAY SKY ELEMENTS ─────────────────────────────────── -->
+    <div id="day-sky" class="hidden">
+      <div id="sun-wrap">
+        <div class="sun"></div>
+        <div class="sun-rays"></div>
+        <div class="sun-glow"></div>
+      </div>
+      <div class="cloud cloud-1"></div>
+      <div class="cloud cloud-2"></div>
+      <div class="cloud cloud-3"></div>
+      <div class="cloud cloud-4"></div>
+    </div>
+
+    <!-- ─── HOME SECTION ─────────────────────────────────────── -->
+    <section id="home" class="section-home">
+      <!-- Semua elemen di dalam home-bg-wrap agar overlay tepat di atas f.png -->
+      <div class="home-bg-wrap">
+        <img src="f.png" alt="" class="home-bg-real-img" id="home-bg" aria-hidden="true" />
+        <div class="home-bg-top-overlay"></div>
+
+        <!-- Day overlay: matahari + awan (mode siang) -->
+        <div class="home-day-overlay" id="home-day-overlay">
+          <div class="home-sun-wrap">
+            <div class="home-sun"></div>
+            <div class="home-sun-rays"></div>
+          </div>
+          <div class="home-cloud home-cloud-1"></div>
+          <div class="home-cloud home-cloud-2"></div>
+          <div class="home-cloud home-cloud-3"></div>
+          <div class="home-cloud home-cloud-4"></div>
+          <div class="home-cloud home-cloud-5"></div>
+        </div>
+
+        <!-- Night canvas: bintang + bulan sabit (mode malam) -->
+        <canvas id="home-night-canvas" class="home-night-canvas"></canvas>
+
+        <canvas id="home-pixel-canvas" class="home-pixel-canvas"></canvas>
+        <div class="home-bg-particles" id="home-particles"></div>
+
+        <!-- Name block di dalam wrap agar posisi relatif terhadap gambar -->
+        <div class="home-name-block">
+          <h1 class="home-fullname" id="home-fullname">Devira Meireditha Luis Cahyani</h1>
+          <div class="home-nickname-wrap">
+            <span class="home-nickname-label">Call me</span>
+            <span class="home-nickname" id="home-nickname">Devira</span>
+          </div>
+
+          <!-- Tagline -->
+          <p class="home-tagline">
+            "Designing Worlds With A Young Mind And Big Vision."
+            <span class="home-tagline-id">Merancang dunia dengan pikiran muda dan visi besar.</span>
+          </p>
+
+          <!-- Deskripsi diri -->
+          <p class="home-desc">
+            Hii, guyss!! Saya merupakan seorang pelajar di <strong>SMK Negeri 7 Semarang</strong>
+            jurusan <strong>Sistem Informasi, Jaringan, dan Aplikasi (SIJA)</strong> yang memiliki
+            ambisi besar untuk meraih kesuksesan dan terus mengembangkan potensi diri.
+            In the future, saya berharap dapat menjadi seorang wirausahawan muda yang dikenal luas,
+            sekaligus mengoleksi banyak pengalaman berharga dalam hidup saya.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── ABOUT SECTION ────────────────────────────────────── -->
+    <section id="about" class="section-about">
+      <div class="about-bg-wrap">
+        <div class="about-bg-img" id="about-bg"></div>
+        <div class="about-bg-overlay"></div>
+        <div class="about-smoke"></div>
+      </div>
+      <div class="section-content">
+        <div class="section-label reveal-up">About Me</div>
+        <h2 class="section-title reveal-up">Who Am I</h2>
+
+        <!-- About intro — no photo, text only -->
+        <div class="about-intro-row reveal-up">
+          <div class="about-intro-text">
+            <p class="about-desc">
+              Halo, aku <strong>Devira Meireditha Luis Cahyani</strong> — pelajar SMK Negeri 7 Semarang jurusan SIJA yang punya ambisi besar, jiwa kreatif, dan semangat tanpa batas.
+            </p>
+            <div class="about-tags">
+              <span class="tag">Kreatif</span>
+              <span class="tag">Inovatif</span>
+              <span class="tag">Ambisius</span>
+              <span class="tag">Perfectionist</span>
+              <span class="tag">Terampil</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Movie Intro Cards -->
+        <div class="about-movie-grid">
+
+          <!-- Scene 1: Riwayat Keluarga -->
+          <div class="about-scene reveal-up" style="--delay:0s; --scene-color:#f48fb1">
+            <div class="about-scene-num">01</div>
+            <div class="about-scene-icon"><i data-lucide="heart"></i></div>
+            <h3 class="about-scene-title">Riwayat Keluarga</h3>
+            <div class="about-scene-body">
+              <p>Lahir di keluarga sederhana beranggotakan empat orang.</p>
+              <ul class="about-scene-list">
+                <li><strong>Ayah:</strong> Shokhi Lutfi — pegawai swasta klinik</li>
+                <li><strong>Ibu:</strong> Ismawati Hoat — ibu rumah tangga</li>
+                <li><strong>Kakak:</strong> Luisna Devanti Firdausa — sudah lulus kuliah &amp; bekerja</li>
+                <li>Anak kedua sekaligus anak terakhir dari dua bersaudara</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Scene 2: Riwayat Pendidikan -->
+          <div class="about-scene reveal-up" style="--delay:0.08s; --scene-color:#4db8e8">
+            <div class="about-scene-num">02</div>
+            <div class="about-scene-icon"><i data-lucide="graduation-cap"></i></div>
+            <h3 class="about-scene-title">Riwayat Pendidikan</h3>
+            <div class="about-scene-body">
+              <ul class="about-scene-list edu">
+                <li><span class="edu-year">2013–2015</span><span>TK PGRI 01</span></li>
+                <li><span class="edu-year">2015–2021</span><span>SD Negeri Bugangan 03</span></li>
+                <li><span class="edu-year">2021–2024</span><span>SMP Negeri 6 Semarang</span></li>
+                <li><span class="edu-year">2024–2028</span><span>SMK Negeri 7 Semarang — Jurusan SIJA</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Scene 3: Hobi -->
+          <div class="about-scene reveal-up" style="--delay:0.16s; --scene-color:#a855c8">
+            <div class="about-scene-num">03</div>
+            <div class="about-scene-icon"><i data-lucide="star"></i></div>
+            <h3 class="about-scene-title">Hobi</h3>
+            <div class="about-scene-body">
+              <ul class="about-scene-list">
+                <li>Menonton Drama China</li>
+                <li>Mendengarkan musik</li>
+                <li>Membuat desain kreatif</li>
+                <li>Berinovasi, berbisnis, dan berwirausaha</li>
+                <li>Bermain game Roblox</li>
+                <li>Wushu</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Scene 4: Minat -->
+          <div class="about-scene reveal-up" style="--delay:0.24s; --scene-color:#d4a020">
+            <div class="about-scene-num">04</div>
+            <div class="about-scene-icon"><i data-lucide="sparkles"></i></div>
+            <h3 class="about-scene-title">Minat</h3>
+            <div class="about-scene-body">
+              <ul class="about-scene-list">
+                <li>Desain dan pemrograman</li>
+                <li>Menciptakan website dan game</li>
+                <li>Desain kreatif dan inspiratif</li>
+                <li>Kerajinan DIY &amp; peluang usaha</li>
+                <li>Bisnis dan wirausaha</li>
+                <li>Ilmu bela diri — Wushu</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Scene 5: Cita-Cita -->
+          <div class="about-scene reveal-up" style="--delay:0.32s; --scene-color:#38b8a0">
+            <div class="about-scene-num">05</div>
+            <div class="about-scene-icon"><i data-lucide="rocket"></i></div>
+            <h3 class="about-scene-title">Cita-Cita</h3>
+            <div class="about-scene-body">
+              <ul class="about-scene-list">
+                <li>Wirausahawan muda sukses &amp; terkenal</li>
+                <li>Web developer &amp; game developer ahli</li>
+                <li>Editor berkelas (video &amp; foto)</li>
+                <li>Atlet Wushu master</li>
+                <li>Desainer busana &amp; aksesoris</li>
+                <li>Pelukis</li>
+                <li>Astronot</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Scene 6: Soft & Hard Skills -->
+          <div class="about-scene reveal-up" style="--delay:0.40s; --scene-color:#e87840">
+            <div class="about-scene-num">06</div>
+            <div class="about-scene-icon"><i data-lucide="zap"></i></div>
+            <h3 class="about-scene-title">Skills</h3>
+            <div class="about-scene-body">
+              <p class="about-skills-sub">Soft Skills</p>
+              <div class="about-chips">
+                <span class="chip soft">Supel</span>
+                <span class="chip soft">Kreatif</span>
+                <span class="chip soft">Inovatif</span>
+                <span class="chip soft">Terampil</span>
+                <span class="chip soft">Berbakat</span>
+                <span class="chip soft">Berambisi</span>
+                <span class="chip soft">Perfectionist</span>
+              </div>
+              <p class="about-skills-sub" style="margin-top:14px">Hard Skills</p>
+              <div class="about-chips">
+                <span class="chip hard">HTML</span>
+                <span class="chip hard">CSS</span>
+                <span class="chip hard">UI/UX Design</span>
+                <span class="chip hard">CapCut</span>
+                <span class="chip hard">Canva</span>
+                <span class="chip hard">PicsArt</span>
+                <span class="chip hard">Ibis Paint</span>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /.about-movie-grid -->
+      </div>
+    </section>
+
+    <!-- ─── SKILLS SECTION ───────────────────────────────────── -->
+    <section id="skills" class="section-skills">
+      <div class="section-content">
+        <div class="section-label reveal-up">My Skills</div>
+        <h2 class="section-title reveal-up">What I Do</h2>
+
+        <!-- SYSTEM & TECHNOLOGY -->
+        <div class="skill-category reveal-up">
+          <div class="skill-cat-header">
+            <i data-lucide="monitor" class="skill-cat-icon"></i>
+            <span>System &amp; Technology</span>
+          </div>
+          <div class="skill-list">
+            <div class="skill-row">
+              <div class="skill-row-top"><span class="skill-name">HTML</span><span class="skill-pct" style="color:#e8607a">55%</span></div>
+              <div class="skill-track"><div class="skill-bar-fill" data-pct="55" style="--bar-color: linear-gradient(90deg,#f9a8c0,#e8607a)"></div></div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-row-top"><span class="skill-name">CSS</span><span class="skill-pct" style="color:#e8607a">45%</span></div>
+              <div class="skill-track"><div class="skill-bar-fill" data-pct="45" style="--bar-color: linear-gradient(90deg,#f9a8c0,#e8607a)"></div></div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-row-top"><span class="skill-name">JavaScript</span><span class="skill-pct" style="color:#e8607a">30%</span></div>
+              <div class="skill-track"><div class="skill-bar-fill" data-pct="30" style="--bar-color: linear-gradient(90deg,#f9a8c0,#e8607a)"></div></div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-row-top"><span class="skill-name">Cisco</span><span class="skill-pct" style="color:#e8607a">50%</span></div>
+              <div class="skill-track"><div class="skill-bar-fill" data-pct="50" style="--bar-color: linear-gradient(90deg,#f9a8c0,#e8607a)"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DESIGN & CREATIVITY -->
+        <div class="skill-category reveal-up" style="--delay:0.1s">
+          <div class="skill-cat-header">
+            <i data-lucide="pen-tool" class="skill-cat-icon"></i>
+            <span>Design &amp; Creativity</span>
+          </div>
+          <div class="skill-list">
+            <div class="skill-row">
+              <div class="skill-row-top"><span class="skill-name">Crafting DIY</span><span class="skill-pct" style="color:#2196f3">95%</span></div>
+              <div class="skill-track"><div class="skill-bar-fill" data-pct="95" style="--bar-color: linear-gradient(90deg,#90caf9,#2196f3)"></div></div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-row-top"><span class="skill-name">Digital Design (Canva, PicsArt, Ibis Paint)</span><span class="skill-pct" style="color:#2196f3">90%</span></div>
+              <div class="skill-track"><div class="skill-bar-fill" data-pct="90" style="--bar-color: linear-gradient(90deg,#90caf9,#2196f3)"></div></div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-row-top"><span class="skill-name">Video Editing (CapCut)</span><span class="skill-pct" style="color:#2196f3">80%</span></div>
+              <div class="skill-track"><div class="skill-bar-fill" data-pct="80" style="--bar-color: linear-gradient(90deg,#90caf9,#2196f3)"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ARTS & SPORTS -->
+        <div class="skill-category reveal-up" style="--delay:0.2s">
+          <div class="skill-cat-header">
+            <i data-lucide="sparkles" class="skill-cat-icon"></i>
+            <span>Arts &amp; Sports</span>
+          </div>
+          <div class="skill-list">
+            <div class="skill-row">
+              <div class="skill-row-top"><span class="skill-name">Tari</span><span class="skill-pct" style="color:#22c55e">90%</span></div>
+              <div class="skill-track"><div class="skill-bar-fill" data-pct="90" style="--bar-color: linear-gradient(90deg,#86efac,#22c55e)"></div></div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-row-top"><span class="skill-name">Melukis</span><span class="skill-pct" style="color:#22c55e">83%</span></div>
+              <div class="skill-track"><div class="skill-bar-fill" data-pct="83" style="--bar-color: linear-gradient(90deg,#86efac,#22c55e)"></div></div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-row-top"><span class="skill-name">Renang</span><span class="skill-pct" style="color:#22c55e">83%</span></div>
+              <div class="skill-track"><div class="skill-bar-fill" data-pct="83" style="--bar-color: linear-gradient(90deg,#86efac,#22c55e)"></div></div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-row-top"><span class="skill-name">Wushu</span><span class="skill-pct" style="color:#22c55e">75%</span></div>
+              <div class="skill-track"><div class="skill-bar-fill" data-pct="75" style="--bar-color: linear-gradient(90deg,#86efac,#22c55e)"></div></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ─── PORTFOLIO SECTION ────────────────────────────────── -->
+    <section id="portfolio" class="section-portfolio">
+      <div class="section-content">
+        <div class="section-label reveal-up">Portfolio</div>
+        <h2 class="section-title reveal-up">My Works</h2>
+        <div class="portfolio-grid">
+          <!-- Kipas Desain -->
+          <div class="portfolio-card reveal-up" style="--delay:0s">
+            <div class="portfolio-img-wrap">
+              <img src="kipas.jpeg" alt="Kipas Desain" onerror="this.src='devv.png'" />
+              <a href="https://drive.google.com/drive/folders/1PivJz-U47TUDmAjR_X1MrZ3sMGshn9VK?usp=drive_link"
+                 target="_blank" rel="noopener" class="portfolio-overlay">
+                <span>View Project</span>
+              </a>
+            </div>
+            <div class="portfolio-info">
+              <h3>Desain &amp; Produksi Kipas</h3>
+              <p>Belajar mendesain, mencetak, dan menghasilkan produk yang membuka peluang usaha</p>
+              <a href="https://drive.google.com/drive/folders/1PivJz-U47TUDmAjR_X1MrZ3sMGshn9VK?usp=drive_link"
+                 target="_blank" rel="noopener" class="portfolio-link">
+                <i data-lucide="external-link" class="portfolio-link-ic"></i>
+                <span>Lihat di Google Drive</span>
+              </a>
+            </div>
+          </div>
+          <!-- Daur Ulang Komponen Komputer -->
+          <div class="portfolio-card reveal-up" style="--delay:0.1s">
+            <div class="portfolio-img-wrap">
+              <img src="daur.png" alt="Daur Ulang Komponen Komputer" onerror="this.src='ref.png'" />
+              <a href="https://drive.google.com/drive/folders/1F0fgZI1jSaVMHzS1lW6xKfiGBDw2M42y?usp=drive_link"
+                 target="_blank" rel="noopener" class="portfolio-overlay">
+                <span>View Project</span>
+              </a>
+            </div>
+            <div class="portfolio-info">
+              <h3>Daur Ulang Komponen Komputer</h3>
+              <p>Memanfaatkan dan mendaur ulang komponen komputer menjadi barang fungsional serta estetik</p>
+              <a href="https://drive.google.com/drive/folders/1F0fgZI1jSaVMHzS1lW6xKfiGBDw2M42y?usp=drive_link"
+                 target="_blank" rel="noopener" class="portfolio-link">
+                <i data-lucide="external-link" class="portfolio-link-ic"></i>
+                <span>Lihat di Google Drive</span>
+              </a>
+            </div>
+          </div>
+          <!-- Moodflix — terakhir -->
+          <div class="portfolio-card reveal-up" style="--delay:0.2s">
+            <div class="portfolio-img-wrap">
+              <img src="mood.png" alt="Moodflix" onerror="this.src='dev.jpeg'" />
+              <a href="https://meltneeta.github.io/MOODFLIX/"
+                 target="_blank" rel="noopener" class="portfolio-overlay">
+                <span>View Project</span>
+              </a>
+            </div>
+            <div class="portfolio-info">
+              <h3>Moodflix</h3>
+              <p>Berani memulai dasar-dasar UI/UX dan coding — terciptalah rasa puas dan bangga terhadap hasil</p>
+              <a href="https://meltneeta.github.io/MOODFLIX/"
+                 target="_blank" rel="noopener" class="portfolio-link">
+                <i data-lucide="external-link" class="portfolio-link-ic"></i>
+                <span>Lihat Website</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── CV SECTION ───────────────────────────────────────── -->
+    <section id="cv" class="section-cv">
+      <div class="section-content">
+        <div class="section-label reveal-up">Resume</div>
+        <h2 class="section-title reveal-up">CV Saya</h2>
+
+        <div class="cv-download-row reveal-up">
+          <a href="cv.jpeg" download="CV_Devira_Meireditha.jpeg" class="cv-btn">
+            <i data-lucide="download"></i>
+            <span>Download CV</span>
+          </a>
+        </div>
+
+        <!-- Full cv.jpeg image — scrollable, large -->
+        <div class="cv-img-wrap reveal-up">
+          <img src="cv.jpeg" alt="CV Devira Meireditha Luis Cahyani" class="cv-full-img" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── FOOTER ───────────────────────────────────────────── -->
+    <footer class="site-footer">
+      <div class="footer-ornament">
+        <svg viewBox="0 0 400 20" xmlns="http://www.w3.org/2000/svg">
+          <line x1="0" y1="10" x2="160" y2="10" stroke="url(#fGold)" stroke-width="0.8"/>
+          <circle cx="200" cy="10" r="3" fill="#d4af7a"/>
+          <line x1="240" y1="10" x2="400" y2="10" stroke="url(#fGold)" stroke-width="0.8"/>
+          <defs>
+            <linearGradient id="fGold" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="transparent"/>
+              <stop offset="100%" stop-color="#d4af7a"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <p class="footer-name">Devira Meireditha Luis Cahyani</p>
+      <p class="footer-copy">Crafted with love and elegance</p>
+    </footer>
+
+  </div><!-- /#main-site -->
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!--  MEMORIES MODAL                                         -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="memories-modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-panel">
+      <button class="modal-close" id="memories-close"><i data-lucide="x"></i></button>
+      <div class="modal-label">Memories</div>
+      <h2 class="modal-title">My Journey</h2>
+      <div class="memories-timeline" id="memories-timeline">
+        <!-- filled by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!--  FIND ME MODAL                                          -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="findme-modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-panel modal-panel--sm">
+      <button class="modal-close" id="findme-close"><i data-lucide="x"></i></button>
+      <div class="modal-label">Connect</div>
+      <h2 class="modal-title">Find Me</h2>
+      <div class="findme-grid">
+        <a href="mailto:deviramlc@gmail.com" class="findme-card">
+          <i data-lucide="mail"></i>
+          <span>Email</span>
+        </a>
+        <a href="https://wa.me/6287894476456" class="findme-card" target="_blank" rel="noopener">
+          <i data-lucide="message-circle"></i>
+          <span>WhatsApp</span>
+        </a>
+        <a href="https://instagram.com/deplupiss_" class="findme-card" target="_blank" rel="noopener">
+          <i data-lucide="instagram"></i>
+          <span>Instagram</span>
+        </a>
+        <a href="https://discord.com/users/devira0157_24915" class="findme-card" target="_blank" rel="noopener">
+          <i data-lucide="headphones"></i>
+          <span>Discord</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="index.js"></script>
+</body>
+</html>
